@@ -6,10 +6,18 @@ import { Catalog } from "@/components/catalog/Catalog";
 import { LegacyCategoryRedirect } from "@/components/catalog/LegacyCategoryRedirect";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/openGraph";
+import { products, type Product } from "@/lib/data/products";
+import { formatPrice } from "@/lib/utils/formatPrice";
+import { priceView } from "@/lib/utils/price";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+/** The lowest current price, worked out so the description cannot go stale. */
+function priceFrom(items: Product[]): string {
+  return formatPrice(Math.min(...items.map((p) => priceView(p).current)));
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,7 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Not the visible heading: «Колекція» names no product, and this is the page
     // that should rank for «купальники».
     title: t("metaTitle"),
-    description: t("metaDescription"),
+    description: t("metaDescription", {
+      swimwearFrom: priceFrom(products.filter((p) => p.category !== "dresses")),
+      dressesFrom: priceFrom(products.filter((p) => p.category === "dresses")),
+    }),
   });
 }
 

@@ -26,7 +26,9 @@ export function Breadcrumbs({ items, label }: BreadcrumbsProps) {
           const isCurrent = index === items.length - 1;
 
           return (
-            <li key={item.path} className="flex items-center gap-2">
+            // Not keyed by path: the key lands in the page source, and Google
+            // crawled it as a URL without its locale (404).
+            <li key={item.name} className="flex items-center gap-2">
               {index > 0 && (
                 <span aria-hidden="true" className="text-outline-variant">
                   /

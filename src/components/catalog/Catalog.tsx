@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { products, type ProductCategory } from "@/lib/data/products";
@@ -48,19 +49,23 @@ export function Catalog({ category }: { category?: ProductCategory }) {
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
-                <Link
-                  key={tab.id}
-                  href={tab.href}
-                  scroll={false}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`text-label-sm uppercase tracking-widest transition-all duration-300 cursor-pointer pb-1 ${
-                    isActive
-                      ? "text-primary font-semibold border-b border-primary"
-                      : "text-secondary hover:text-primary"
-                  }`}
-                >
-                  {tab.label}
-                </Link>
+                <Fragment key={tab.id}>
+                  <Link
+                    href={tab.href}
+                    scroll={false}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`text-label-sm uppercase tracking-widest transition-all duration-300 cursor-pointer pb-1 ${
+                      isActive
+                        ? "text-primary font-semibold border-b border-primary"
+                        : "text-secondary hover:text-primary"
+                    }`}
+                  >
+                    {tab.label}
+                  </Link>
+                  {/* Keeps the labels apart in Google's snippet. A flex row
+                      doesn't draw it. */}
+                  {" "}
+                </Fragment>
               );
             })}
           </div>
@@ -99,12 +104,11 @@ export function Catalog({ category }: { category?: ProductCategory }) {
       )}
 
       {/* The sentence Google can quote under the result. Below the grid, as
-          on competitors' pages, so a phone opens on the products. */}
-      {category && (
-        <p className="mt-stack-md md:mt-stack-lg mx-auto max-w-xl text-center text-body-md text-secondary text-balance">
-          {tPages(`${category}.intro`)}
-        </p>
-      )}
+          on competitors' pages, so a phone opens on the products. The
+          swimsuit intros name each Model: edit them when one joins or leaves. */}
+      <p className="mt-stack-md md:mt-stack-lg mx-auto max-w-xs md:max-w-md text-center text-body-sm text-secondary text-balance">
+        {category ? tPages(`${category}.intro`) : t("intro")}
+      </p>
     </div>
   );
 }
