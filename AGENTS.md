@@ -111,13 +111,13 @@ and a later phase must not be started before its dependency.
   next-intl middleware enabled, image optimization on.
 - Product data lives in `src/lib/data/products.ts` (11 products), with per-product
   copy in the `products` namespace of `src/messages/{uk,en}.json`. **The two locale
-  files must stay key-identical** — 292 leaf keys across 13 top-level namespaces,
-  390 counting intermediate objects, verified 2026-11-12. Adding a key to one and
+  files must stay key-identical** — 294 leaf keys across 13 top-level namespaces,
+  392 counting intermediate objects, verified 2026-12-22. Adding a key to one and
   not the other does **not** break the build: next-intl renders the key path on
   the page and `next build` succeeds. `npm run check:locales` catches it, and
   `npm run build` runs it first. A key may be absent from a product in both files
-  at once — `fabric`, `hardware` and `length` are read through `tProduct.has()` and
-  only some Models carry them. That is parity, not a gap.
+  at once — `fabric`, `hardware`, `length` and `titleCategory` are read through `has()`
+  and only some Models carry them. That is parity, not a gap.
 - Client components receive only the namespaces listed in
   `src/i18n/clientMessages.ts`. A client component that reads any other
   namespace renders the raw key path, and the build still passes. Add the

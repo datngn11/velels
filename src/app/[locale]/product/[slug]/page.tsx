@@ -43,8 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tagline = t(`${productKey}.tagline`);
 
   // A model name is the one word nobody searches, so the title carries the
-  // category noun they do type.
-  const category = tMeta(CATEGORY_KEY[product.category]);
+  // category noun they do type. `titleCategory` replaces it on a Model whose
+  // main feature is itself a search phrase, and only if the photos show it.
+  const category = t.has(`${productKey}.titleCategory`)
+    ? t(`${productKey}.titleCategory`)
+    : tMeta(CATEGORY_KEY[product.category]);
 
   // Comma, not a dash: the layout template already appends " — VELÉLS" and two
   // dashes in one title read as a mistake. Works in both languages.

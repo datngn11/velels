@@ -1,12 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import type { Product, Size, ProductColor } from "@/lib/data/products";
+import { Link } from "@/i18n/navigation";
+import type { Product, ProductSlug, Size, ProductColor } from "@/lib/data/products";
 import { Price } from "./Price";
 import { InstagramCheckout } from "./InstagramCheckout";
 import { SizeGuideModal } from "./SizeGuideModal";
 import { ProductAccordion } from "./ProductAccordion";
+
+/** Turns `<naevi>Naevi</naevi>` in a Model's details into a link to that Model. */
+const modelLink = (slug: ProductSlug) =>
+  function ModelLink(chunks: ReactNode) {
+    return (
+      <Link
+        href={`/product/${slug}`}
+        className="text-primary hover-underline-anim"
+      >
+        {chunks}
+      </Link>
+    );
+  };
 
 interface ProductInfoProps {
   product: Product;
@@ -183,7 +197,10 @@ export function ProductInfo({
       {/* Reference material, safe to collapse */}
       <div className="mt-8 pt-8 border-t border-outline-variant/30 flex flex-col gap-4">
         <ProductAccordion title={t("details")}>
-          {tProduct(`${slug}.details`)}
+          {tProduct.rich(`${slug}.details`, {
+            lauri: modelLink("lauri"),
+            naevi: modelLink("naevi"),
+          })}
         </ProductAccordion>
 
         <ProductAccordion title={t("care")}>

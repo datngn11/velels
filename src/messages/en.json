@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "VELÉLS",
     "homeTitle": "VELÉLS — Modern Swimwear and Resort Wear",
-    "homeDescription": "A Ukrainian brand of premium swimwear and resort dresses. Discover collections created to celebrate your confidence and natural beauty. Worldwide shipping.",
+    "homeDescription": "VELÉLS is a Ukrainian brand of swimwear and lace resort dresses. Every piece is made to order. Shipping across Ukraine and worldwide.",
     "ogImageAlt": "VELÉLS: model in a white one-piece swimsuit against the sea",
     "productTitleSuffix": "— VELÉLS",
     "categoryOnePiece": "one-piece swimsuit",
@@ -46,7 +46,8 @@
   "catalog": {
     "title": "The Collection",
     "metaTitle": "Swimwear and Resort Dresses",
-    "metaDescription": "Full collection of VELÉLS swimwear — one-pieces, bikinis, and dresses.",
+    "metaDescription": "The full VELÉLS collection: one-piece swimsuits and bikinis from {swimwearFrom}, lace resort dresses from {dressesFrom}. Made to order in Ukraine.",
+    "intro": "VELÉLS one-piece swimsuits, bikinis and lace resort dresses. Each one made to order.",
     "all": "All",
     "onePiece": "One-Pieces",
     "twoPiece": "Bikinis",
@@ -57,12 +58,12 @@
     "one-piece": {
       "title": "One-Piece Swimsuits",
       "description": "VELÉLS one-piece swimsuits: minimal, comfortable, with a flawless fit.",
-      "intro": "One-piece swimsuits that follow the natural lines of the body. Minimal, comfortable, with a flawless fit — each one made to order."
+      "intro": "One-piece swimsuits that follow the natural lines of the body. Dimaya has a bandeau top, Lendai converts three ways, Linear has architectural cutouts, Azure an open back, Ezra a Brazilian cut, Laydee the most coverage. Each one made to order."
     },
     "two-piece": {
       "title": "Bikinis",
       "description": "VELÉLS bikinis: minimal, comfortable, with a flawless fit.",
-      "intro": "Bikinis that follow the natural lines of the body. Minimal, comfortable, with a flawless fit — each one made to order."
+      "intro": "Bikinis that follow the natural lines of the body. Lauri has an underwired top, Naevi a triangle top, Glacier molded cups and draping. Each one made to order."
     },
     "dresses": {
       "title": "Lace Resort Dresses",
@@ -113,8 +114,9 @@
     },
     "lauri": {
       "name": "Lauri",
+      "titleCategory": "underwired bikini",
       "tagline": "Underwired bra top without padding — provides light support and creates a natural, elegant silhouette.",
-      "details": "Soft double fabric with an additional lining layer delicately covers sensitive areas, ensuring complete opacity. Can be mixed and matched with the Naevi swimsuit.",
+      "details": "Soft double fabric with an additional lining layer delicately covers sensitive areas, ensuring complete opacity. Can be mixed and matched with the <naevi>Naevi</naevi> swimsuit.",
       "composition": "<b>Composition:</b> nylon 80%, elastane 20%",
       "care": "Hand wash cold. Dry separately. Do not bleach."
     },
@@ -128,7 +130,7 @@
     "naevi": {
       "name": "Naevi",
       "tagline": "A two-piece swimsuit featuring a classic triangle top and high-waisted bottoms — accentuating body lines and elegance.",
-      "details": "Unpadded and unlined for the lightest, most natural fit with no excess. Perfect for tanning and swimming. Mix and match with the Lauri swimsuit for a stylish new look.",
+      "details": "Unpadded and unlined for the lightest, most natural fit with no excess. Perfect for tanning and swimming. Mix and match with the <lauri>Lauri</lauri> swimsuit for a stylish new look.",
       "composition": "<b>Composition:</b> nylon 80%, elastane 20%",
       "care": "Hand wash cold. Dry flat in shade. Avoid rough surfaces."
     },
